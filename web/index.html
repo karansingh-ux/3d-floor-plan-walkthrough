@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#25251f">
+<title>Balcony Residence · Walkthrough</title>
+<style>/* STYLE */</style>
+</head>
+<body data-mode="loading">
+<main id="stage" tabindex="0" aria-label="Interactive residence walkthrough">
+  <header class="property">
+    <div class="project"><strong>Balcony Residence</strong><span>Interior concept</span></div>
+    <div class="header-actions">
+      <div class="light-options" aria-label="Lighting">
+        <button id="day" type="button" aria-pressed="true">Day</button>
+        <button id="night" type="button" aria-pressed="false">Night</button>
+      </div>
+      <button id="sound" type="button" aria-pressed="false" aria-label="Ambient sound">Sound off</button>
+      <button id="help" type="button" aria-label="Show walkthrough controls" aria-expanded="false">?</button>
+    </div>
+  </header>
+  <div id="veil" aria-hidden="true"></div>
+  <div id="joystick" aria-label="Touch movement pad" hidden><span aria-hidden="true"></span></div>
+  <div id="room-pins" aria-label="Rooms" hidden></div>
+  <section class="intro" id="intro">
+    <p id="lead">Walk from the entry to the balcony.</p>
+    <h1>Preparing the residence</h1>
+    
+  </section>
+  <section class="help" id="help-panel" hidden aria-label="Walkthrough controls">
+    <h2>Explore the residence</h2>
+    <p>Drag to look. Click or tap the floor to move there. Use WASD on a keyboard, or hold and drag the movement pad on a touchscreen.</p>
+    <p>In Plan view, select a room name to enter.</p>
+    <button id="mouse-look" type="button">Capture mouse</button>
+    <p id="mouse-note" hidden>Press Esc to release the mouse.</p>
+  </section>
+  <footer id="nav" hidden>
+    <div class="location"><span id="context">Current room</span><h2 id="room-title" aria-live="polite">Entry</h2></div>
+    <div class="actions">
+      <button id="replay" type="button">Guided tour</button>
+      <button id="walk" type="button" hidden>Resume walk</button>
+      <button id="plan" type="button">Plan</button>
+      <button id="skip" type="button" class="primary" hidden>Explore now <span aria-hidden="true">↗</span></button>
+    </div>
+    <div class="progress" aria-hidden="true"><span id="progress"></span></div>
+  </footer>
+  <span id="announcement" class="sr-only" aria-live="polite"></span>
+  <p id="error" role="alert" hidden></p>
+</main>
+<script id="scene-asset" type="application/octet-stream">/* SCENE */</script>
+<script id="lighting-asset" type="application/octet-stream">/* LIGHTING */</script>
+<script id="night-asset" type="application/octet-stream">/* NIGHT */</script>
+<script>/* APP */</script>
+</body>
+</html>
