@@ -13,11 +13,11 @@ const bundle = await build({
 });
 const app = bundle.outputFiles[0].text.replace(/<\/script/gi, '<\\/script');
 const html = text('./web/index.html')
-  .replace('/* STYLE */', text('./web/style.css'))
+  .replace('/* STYLE */', () => text('./web/style.css'))
   .replace('/* SCENE */', gzipSync(read('./assets/apartment.glb'), { level: 7 }).toString('base64'))
   .replace('/* LIGHTING */', read('./assets/day-web.exr').toString('base64'))
   .replace('/* NIGHT */', read('./assets/night-web.exr').toString('base64'))
-  .replace('/* APP */', app);
+  .replace('/* APP */', () => app);
 mkdirSync(new URL('./dist/', import.meta.url), { recursive: true });
 writeFileSync(new URL('./dist/Balcony Residence - Day and Night.html', import.meta.url), html);
 console.log('Built dist/Balcony Residence - Day and Night.html');
